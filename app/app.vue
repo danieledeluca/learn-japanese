@@ -26,6 +26,7 @@ useHead({
 <template>
     <UApp>
         <NuxtPwaManifest />
+        <PwaPrompts />
         <NuxtLayout>
             <NuxtPage />
         </NuxtLayout>
