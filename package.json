@@ -12,7 +12,8 @@
     "postinstall": "npm run prepare",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "generate:pwa:assets": "pwa-assets-generator -p minimal-2023 public/logo.png"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.169",
@@ -20,6 +21,7 @@
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/ui": "^4.13.3",
     "@pinia/nuxt": "^1.0.4",
+    "@vite-pwa/nuxt": "^2.0.5",
     "@vueuse/core": "^15.1.0",
     "eslint": "^10.17.0",
     "nuxt": "^4.7.1",
@@ -31,6 +33,7 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
+    "@vite-pwa/assets-generator": "^2.0.0",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
     "eslint-plugin-format": "^2.0.1",
     "lint-staged": "^17.7.1",

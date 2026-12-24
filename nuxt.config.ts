@@ -4,7 +4,12 @@ export default defineNuxtConfig({
     devtools: {
         enabled: true,
     },
-    modules: ['@nuxt/eslint', '@nuxt/ui', '@pinia/nuxt'],
+    modules: [
+        '@nuxt/eslint',
+        '@nuxt/ui',
+        '@pinia/nuxt',
+        '@vite-pwa/nuxt',
+    ],
     css: ['~/assets/css/main.css'],
     eslint: {
         config: {
@@ -14,6 +19,55 @@ export default defineNuxtConfig({
     routeRules: {
         '/game': {
             ssr: false,
+        },
+    },
+    pwa: {
+        registerType: 'autoUpdate',
+        manifest: {
+            name: 'Learn Japanese',
+            short_name: 'Learn Japanese',
+            description: 'Learn hiragana and katakana with free, interactive matching games',
+            theme_color: '#ffffff',
+            background_color: '#f0f0f0',
+            display: 'standalone',
+            orientation: 'portrait',
+            start_url: '/',
+            scope: '/',
+            icons: [
+                {
+                    src: '/pwa-64x64.png',
+                    sizes: '64x64',
+                    type: 'image/png',
+                },
+                {
+                    src: '/pwa-192x192.png',
+                    sizes: '192x192',
+                    type: 'image/png',
+                },
+                {
+                    src: '/pwa-512x512.png',
+                    sizes: '512x512',
+                    type: 'image/png',
+                    purpose: 'any',
+                },
+                {
+                    src: '/maskable-icon-512x512.png',
+                    sizes: '512x512',
+                    type: 'image/png',
+                    purpose: 'maskable',
+                },
+            ],
+        },
+        generateSW: {
+            navigateFallback: '/',
+            globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
+        },
+        client: {
+            installPrompt: true,
+        },
+        devOptions: {
+            enabled: true,
+            type: 'module',
         },
     },
 });
