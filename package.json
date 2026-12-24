@@ -15,25 +15,25 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.131",
-    "@iconify-json/simple-icons": "^1.2.95",
+    "@iconify-json/lucide": "^1.2.169",
+    "@iconify-json/simple-icons": "^1.2.107",
     "@nuxt/eslint": "^1.17.0",
-    "@nuxt/ui": "^4.11.1",
-    "@pinia/nuxt": "^1.0.2",
-    "@vueuse/core": "^14.4.0",
-    "eslint": "^10.10.0",
-    "nuxt": "^4.5.2",
-    "pinia": "^4.0.3",
-    "tailwindcss": "^4.3.3",
+    "@nuxt/ui": "^4.13.3",
+    "@pinia/nuxt": "^1.0.4",
+    "@vueuse/core": "^15.1.0",
+    "eslint": "^10.17.0",
+    "nuxt": "^4.7.1",
+    "pinia": "^4.1.1",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vue": "^3.5.42",
-    "vue-router": "^5.3.1"
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^9.5.1",
-    "eslint-plugin-better-tailwindcss": "^4.7.0",
+    "@antfu/eslint-config": "^10.0.0",
+    "eslint-plugin-better-tailwindcss": "^4.12.0",
     "eslint-plugin-format": "^2.0.1",
-    "lint-staged": "^17.5.1",
+    "lint-staged": "^17.7.1",
     "simple-git-hooks": "^2.14.0"
   },
   "simple-git-hooks": {
