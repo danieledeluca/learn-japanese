@@ -17,8 +17,17 @@ export default defineNuxtConfig({
         },
     },
     routeRules: {
+        '/': {
+            prerender: true,
+        },
         '/game': {
             ssr: false,
+            prerender: true,
+        },
+    },
+    icon: {
+        clientBundle: {
+            scan: true,
         },
     },
     pwa: {
@@ -59,7 +68,6 @@ export default defineNuxtConfig({
             ],
         },
         generateSW: {
-            navigateFallback: '/',
             globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
         },
         client: {
