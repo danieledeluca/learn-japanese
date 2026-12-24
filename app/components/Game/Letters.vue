@@ -13,7 +13,9 @@ function getLetterLabel(letter: string) {
     const currentLetter = selectedAlphabet.value.find((selectedLetter) => selectedLetter[letterType] === letter);
     const letterLabel = currentLetter?.[letterType] || '';
 
-    return showHint ? currentLetter?.label || letterLabel : letterLabel;
+    return showHint
+        ? currentLetter?.label || letterLabel
+        : letterLabel;
 }
 </script>
 

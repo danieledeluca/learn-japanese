@@ -21,7 +21,9 @@ export function useLetterMatching(gameScore: Ref<GameScore>, selectedAlphabet: R
     }
 
     function toggleLetterSelection(type: LetterType, value: string) {
-        selectedLetters[type] = selectedLetters[type] === value ? undefined : value;
+        selectedLetters[type] = selectedLetters[type] === value
+            ? undefined
+            : value;
     }
 
     function resolveSelection(ideogram: string, translation: string, isMatch: boolean) {

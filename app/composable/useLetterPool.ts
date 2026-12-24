@@ -22,7 +22,9 @@ export function useLetterPool(gameOptions: Ref<GameOptions>) {
     });
 
     const selectedAlphabet = computed<Letter[]>(() => {
-        return gameOptions.value.alphabet ? alphabets[gameOptions.value.alphabet] : [];
+        return gameOptions.value.alphabet
+            ? alphabets[gameOptions.value.alphabet]
+            : [];
     });
 
     function generateLetterPool() {
