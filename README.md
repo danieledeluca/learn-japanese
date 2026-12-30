@@ -10,6 +10,7 @@ An interactive web app for learning Hiragana and Katakana through matching games
 - **Configurable rounds** — choose 5, 15, 30, 50, or all the selected letters per game
 - **Instant feedback** — correct matches pulse green, wrong ones shake red
 - **Mistake review** — letters you get wrong come up more often, and you can replay just those at the end of a game
+- **Pronunciation** — hear each letter when you match it, if your device has a Japanese voice
 - **Results screen** — tracks errors, time, and precision percentage
 - **Progress saved** — game state persists in localStorage so you can pick up where you left off
 
