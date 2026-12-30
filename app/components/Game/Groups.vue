@@ -24,13 +24,13 @@ function getIdeogram(group: LetterGroup) {
     <div class="grid gap-4">
         <div class="flex justify-center gap-2">
             <UButton
-                variant="link"
+                variant="soft"
                 color="neutral"
                 label="Select all"
                 @click="gameStore.setGroups(ALL_GROUPS)"
             />
             <UButton
-                variant="link"
+                variant="soft"
                 color="neutral"
                 label="Clear"
                 @click="gameStore.setGroups([])"
