@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import type { ButtonProps, PageFeatureProps } from '@nuxt/ui';
 
+import { useMounted } from '@vueuse/core';
+
 const gameStore = useGameStore();
+const isMounted = useMounted();
 
 const links = computed<ButtonProps[]>(() => {
-    if (gameStore.gameStatus !== 'idle') {
+    // The prerendered page is always idle: wait for mount to avoid hydration mismatches
+    if (isMounted.value && gameStore.gameStatus !== 'idle') {
         return [
             {
                 label: 'Continue game',

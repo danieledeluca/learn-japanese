@@ -1,4 +1,5 @@
 import { useLocalStorage } from '@vueuse/core';
+import { skipHydrate } from 'pinia';
 
 import { useLetterMatching } from '~/composable/useLetterMatching';
 import { useLetterPool } from '~/composable/useLetterPool';
@@ -86,6 +87,7 @@ export const useGameStore = defineStore('game', () => {
         //     return;
         // }
 
+        resetMatching();
         generateLetterPool();
 
         gameStatus.value = 'playing';
@@ -121,19 +123,19 @@ export const useGameStore = defineStore('game', () => {
         resetGameTimer();
         resetGameScore();
         resetLetterPool();
-        resetMatching();
 
         startGame();
     }
 
     return {
-        gameStatus,
-        gameOptions,
-        gameScore,
-        letterPool,
+        // Persisted state must not be overwritten by the prerendered payload
+        gameStatus: skipHydrate(gameStatus),
+        gameOptions: skipHydrate(gameOptions),
+        gameScore: skipHydrate(gameScore),
+        letterPool: skipHydrate(letterPool),
         selectedAlphabet,
         selectedLetters,
-        showModal,
+        showModal: skipHydrate(showModal),
         startGame,
         resetGame,
         replayGame,

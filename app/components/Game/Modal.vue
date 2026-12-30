@@ -5,7 +5,11 @@ const { gameScore, showModal } = storeToRefs(gameStore);
 const action = ref<'reset' | 'replay'>();
 
 function handleClose() {
-    if (action.value === 'replay') {
+    const closeAction = action.value;
+
+    action.value = undefined;
+
+    if (closeAction === 'replay') {
         gameStore.replayGame();
         return;
     }
