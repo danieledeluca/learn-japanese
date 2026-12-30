@@ -3,6 +3,7 @@ import { skipHydrate } from 'pinia';
 
 import { useLetterMatching } from '~/composable/useLetterMatching';
 import { useLetterPool } from '~/composable/useLetterPool';
+import { useLetterReview } from '~/composable/useLetterReview';
 
 export const useGameStore = defineStore('game', () => {
     const toast = useToast();
@@ -18,21 +19,23 @@ export const useGameStore = defineStore('game', () => {
         amount: undefined,
     });
     const gameScore = useLocalStorage<GameScore>('game-score', {
-        time: '',
-        precision: '',
         corrects: 0,
         errors: 0,
     });
 
+    const gameTime = computed(() => formatDuration(gameTimer.value.end - gameTimer.value.start));
+    const gamePrecision = computed(() => calculatePrecision(gameScore.value.corrects, gameScore.value.errors));
+
     const showModal = ref(gameStatus.value === 'finished');
 
     const { letterPool, selectedAlphabet, generateLetterPool, resetLetterPool } = useLetterPool(gameOptions);
+    const { mistakes, getLetterWeight, recordMatch, resetMistakes } = useLetterReview(selectedAlphabet);
     const {
         selectedLetters,
         getLetterStatus,
         toggleLetterSelection,
         resetMatching,
-    } = useLetterMatching(gameScore, selectedAlphabet);
+    } = useLetterMatching(gameScore, selectedAlphabet, recordMatch);
 
     watch(() => gameScore.value.corrects, (corrects) => {
         if (corrects > 0 && corrects === letterPool.value.totals) {
@@ -46,8 +49,6 @@ export const useGameStore = defineStore('game', () => {
     }
 
     function resetGameScore() {
-        gameScore.value.time = '';
-        gameScore.value.precision = '';
         gameScore.value.corrects = 0;
         gameScore.value.errors = 0;
     }
@@ -73,8 +74,15 @@ export const useGameStore = defineStore('game', () => {
             return;
         }
 
+        generateLetterPool(gameOptions.value.amount, getLetterWeight);
+        beginGame();
+    }
+
+    function beginGame() {
+        resetGameTimer();
+        resetGameScore();
         resetMatching();
-        generateLetterPool();
+        resetMistakes();
 
         gameStatus.value = 'playing';
 
@@ -85,9 +93,6 @@ export const useGameStore = defineStore('game', () => {
         gameStatus.value = 'finished';
 
         gameTimer.value.end = Date.now();
-
-        gameScore.value.time = formatDuration(gameTimer.value.end - gameTimer.value.start);
-        gameScore.value.precision = calculatePrecision(gameScore.value.corrects, gameScore.value.errors);
 
         showModal.value = true;
     }
@@ -102,14 +107,12 @@ export const useGameStore = defineStore('game', () => {
         resetGameScore();
         resetLetterPool();
         resetMatching();
+        resetMistakes();
     }
 
-    function replayGame() {
-        resetGameTimer();
-        resetGameScore();
-        resetLetterPool();
-
-        startGame();
+    function reviewMistakes() {
+        generateLetterPool(MIN_REVIEW_AMOUNT, getLetterWeight, mistakes.value);
+        beginGame();
     }
 
     return {
@@ -117,13 +120,16 @@ export const useGameStore = defineStore('game', () => {
         gameStatus: skipHydrate(gameStatus),
         gameOptions: skipHydrate(gameOptions),
         gameScore: skipHydrate(gameScore),
+        gameTime,
+        gamePrecision,
         letterPool: skipHydrate(letterPool),
+        mistakes: skipHydrate(mistakes),
         selectedAlphabet,
         selectedLetters,
         showModal: skipHydrate(showModal),
         startGame,
         resetGame,
-        replayGame,
+        reviewMistakes,
         toggleLetterSelection,
         getLetterStatus,
     };

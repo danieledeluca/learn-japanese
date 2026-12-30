@@ -21,8 +21,6 @@ export type GameOptions = {
 };
 
 export type GameScore = {
-    time: string;
-    precision: string;
     corrects: number;
     errors: number;
 };
