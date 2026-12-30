@@ -31,7 +31,7 @@ export default defineNuxtConfig({
         },
     },
     pwa: {
-        registerType: 'autoUpdate',
+        registerType: 'prompt',
         manifest: {
             name: 'Learn Japanese',
             short_name: 'Learn Japanese',

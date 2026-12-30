@@ -31,7 +31,7 @@ function handleReset() {
 <template>
     <UModal
         v-model:open="showModal"
-        title="Congratulation!"
+        title="Congratulations!"
         :ui="{
             content: 'max-w-xl',
             footer: 'justify-end',
@@ -48,14 +48,7 @@ function handleReset() {
                         <div class="text-2xl font-bold">
                             {{ gameScore.errors }}
                         </div>
-                        <UButton
-                            variant="ghost"
-                            color="error"
-                            size="xs"
-                            icon="i-lucide-x"
-                            class="absolute top-0 right-0"
-                            tabindex="-1"
-                        />
+                        <UIcon name="i-lucide-x" class="absolute top-1 right-1 size-4 text-error" />
                     </div>
                 </UCard>
                 <UCard variant="soft">
@@ -66,14 +59,7 @@ function handleReset() {
                         <div class="text-2xl font-bold">
                             {{ gameScore.time }}
                         </div>
-                        <UButton
-                            variant="ghost"
-                            color="secondary"
-                            size="xs"
-                            icon="i-lucide-timer"
-                            class="absolute top-0 right-0"
-                            tabindex="-1"
-                        />
+                        <UIcon name="i-lucide-timer" class="absolute top-1 right-1 size-4 text-secondary" />
                     </div>
                 </UCard>
                 <UCard variant="soft">
@@ -84,13 +70,7 @@ function handleReset() {
                         <div class="text-2xl font-bold">
                             {{ gameScore.precision }}%
                         </div>
-                        <UButton
-                            variant="ghost"
-                            size="xs"
-                            icon="i-lucide-target"
-                            class="absolute top-0 right-0"
-                            tabindex="-1"
-                        />
+                        <UIcon name="i-lucide-target" class="absolute top-1 right-1 size-4 text-primary" />
                     </div>
                 </UCard>
             </div>
