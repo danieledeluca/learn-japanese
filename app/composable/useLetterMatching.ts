@@ -87,9 +87,12 @@ export function useLetterMatching(gameScore: Ref<GameScore>, selectedAlphabet: R
     });
 
     onMounted(() => {
-        letterStatuses.value.entries().forEach(([LetterKey, status]) => {
+        // Settle the transitions interrupted by a page reload
+        letterStatuses.value.forEach((status, letterKey) => {
             if (status === 'correct') {
-                letterStatuses.value.set(LetterKey, 'done');
+                letterStatuses.value.set(letterKey, 'done');
+            } else if (status === 'error') {
+                letterStatuses.value.delete(letterKey);
             }
         });
     });
