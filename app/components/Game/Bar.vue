@@ -7,7 +7,7 @@ const { canSpeak, gameScore, isSoundEnabled, letterPool } = storeToRefs(gameStor
     <div class="pointer-events-none fixed inset-0 bottom-4 grid w-full items-end sm:bottom-6 lg:bottom-8">
         <UContainer>
             <UCard variant="subtle" class="pointer-events-auto bg-default/75 backdrop-blur-sm">
-                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-4 sm:gap-6">
+                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-6">
                     <div class="flex items-center gap-2">
                         <UIcon name="i-lucide-x" class="size-5 text-error" />
                         <span class="font-bold">{{ gameScore.errors }}</span>
@@ -17,6 +17,8 @@ const { canSpeak, gameScore, isSoundEnabled, letterPool } = storeToRefs(gameStor
                             color="neutral"
                             label="New game"
                             icon="i-lucide-rotate-ccw"
+                            aria-label="New game"
+                            :ui="{ label: 'max-[22.5rem]:hidden' }"
                             @click="gameStore.resetGame"
                         />
                         <UButton
