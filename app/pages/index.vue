@@ -4,10 +4,10 @@ import type { ButtonProps, PageFeatureProps } from '@nuxt/ui';
 import { useMounted } from '@vueuse/core';
 
 const gameStore = useGameStore();
+// The saved game is unknown until mount: hide the links meanwhile, but keep their space
 const isMounted = useMounted();
 
 const links = computed<ButtonProps[]>(() => {
-    // The prerendered page is always idle: wait for mount to avoid hydration mismatches
     if (isMounted.value && gameStore.gameStatus !== 'idle') {
         return [
             {
@@ -64,6 +64,7 @@ const features: PageFeatureProps[] = [
         title="Learn Japanese"
         description="Learn hiragana and katakana with free, interactive matching games."
         :links
+        :ui="{ links: isMounted ? '' : 'invisible' }"
     />
     <USeparator icon="i-lucide-gamepad-2" />
     <UPageSection
