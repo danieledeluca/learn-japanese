@@ -29,6 +29,7 @@ export type LetterGroup = {
 export type LetterCategory = {
     title: string;
     groups: LetterGroup[];
+    isCombination?: boolean;
 };
 
 export type GameScore = {

@@ -74,11 +74,66 @@ export const LETTER_CATEGORIES: LetterCategory[] = [
             },
         ],
     },
+    {
+        title: 'Combinations',
+        isCombination: true,
+        groups: [
+            {
+                value: 'kya',
+                letters: ['kya', 'kyu', 'kyo'],
+            },
+            {
+                value: 'sha',
+                letters: ['sha', 'shu', 'sho'],
+            },
+            {
+                value: 'cha',
+                letters: ['cha', 'chu', 'cho'],
+            },
+            {
+                value: 'nya',
+                letters: ['nya', 'nyu', 'nyo'],
+            },
+            {
+                value: 'hya',
+                letters: ['hya', 'hyu', 'hyo'],
+            },
+            {
+                value: 'mya',
+                letters: ['mya', 'myu', 'myo'],
+            },
+            {
+                value: 'rya',
+                letters: ['rya', 'ryu', 'ryo'],
+            },
+            {
+                value: 'gya',
+                letters: ['gya', 'gyu', 'gyo'],
+            },
+            {
+                value: 'ja',
+                letters: ['ja', 'ju', 'jo'],
+            },
+            {
+                value: 'bya',
+                letters: ['bya', 'byu', 'byo'],
+            },
+            {
+                value: 'pya',
+                letters: ['pya', 'pyu', 'pyo'],
+            },
+        ],
+    },
 ];
 
 const LETTER_GROUPS = LETTER_CATEGORIES.flatMap((category) => category.groups);
 
 export const ALL_GROUPS = LETTER_GROUPS.map((group) => group.value);
+
+/** Combinations build on the other letters, so they are opt-in. */
+export const DEFAULT_GROUPS = LETTER_CATEGORIES
+    .filter((category) => !category.isCombination)
+    .flatMap((category) => category.groups.map((group) => group.value));
 
 /** Returns the translations of the letters in the given groups. */
 export function getGroupLetters(groups: string[]): string[] {

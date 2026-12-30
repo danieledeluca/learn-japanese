@@ -261,6 +261,18 @@ describe('game store', () => {
             }
         });
 
+        it('leaves the combinations out until they are selected', async () => {
+            const store = await loadStore();
+
+            expect(store.groupLetters).toHaveLength(71);
+            expect(store.groupLetters).not.toContain('kya');
+
+            store.setGroups(ALL_GROUPS);
+
+            expect(store.groupLetters).toHaveLength(104);
+            expect(store.groupLetters).toContain('kya');
+        });
+
         it('starts with the letters of the selected groups only', async () => {
             const store = await loadStore();
 

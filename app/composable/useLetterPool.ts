@@ -37,7 +37,7 @@ export function useLetterPool(gameOptions: Ref<GameOptions>) {
     });
 
     // Options saved before groups existed do not have them
-    const selectedGroups = computed(() => gameOptions.value.groups ?? ALL_GROUPS);
+    const selectedGroups = computed(() => gameOptions.value.groups ?? DEFAULT_GROUPS);
     const groupLetters = computed(() => getGroupLetters(selectedGroups.value));
 
     function generateLetterPool(
