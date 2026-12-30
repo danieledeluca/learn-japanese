@@ -18,6 +18,6 @@ export const ALPHABET_OPTIONS: AlphabetOption[] = [
     },
 ];
 
-export const AMOUNT_OPTIONS: number[] = [15, 30, 50, 71];
+export const AMOUNT_OPTIONS: number[] = [5, 15, 30, 50];
 
 export const MIN_REVIEW_AMOUNT = 5;

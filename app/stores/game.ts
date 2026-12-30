@@ -28,7 +28,14 @@ export const useGameStore = defineStore('game', () => {
 
     const showModal = ref(gameStatus.value === 'finished');
 
-    const { letterPool, selectedAlphabet, generateLetterPool, resetLetterPool } = useLetterPool(gameOptions);
+    const {
+        letterPool,
+        selectedAlphabet,
+        selectedGroups,
+        groupLetters,
+        generateLetterPool,
+        resetLetterPool,
+    } = useLetterPool(gameOptions);
     const { mistakes, getLetterWeight, recordMatch, resetMistakes } = useLetterReview(selectedAlphabet);
     const {
         selectedLetters,
@@ -53,12 +60,35 @@ export const useGameStore = defineStore('game', () => {
         gameScore.value.errors = 0;
     }
 
+    function setGroups(groups: string[]) {
+        const { amount } = gameOptions.value;
+        const previousTotal = groupLetters.value.length;
+        const total = getGroupLetters(groups).length;
+
+        gameOptions.value.groups = groups;
+
+        // Keep "all letters" selected, and never ask for more letters than available
+        if (amount && (amount === previousTotal || amount > total)) {
+            gameOptions.value.amount = total || undefined;
+        }
+    }
+
     function startGame() {
         if (!gameOptions.value.alphabet) {
             toast.add({
                 id: 'alphabet',
                 color: 'error',
                 title: `Please select an alphabet`,
+            });
+
+            return;
+        }
+
+        if (groupLetters.value.length === 0) {
+            toast.add({
+                id: 'groups',
+                color: 'error',
+                title: `Please select at least one group of letters`,
             });
 
             return;
@@ -125,8 +155,11 @@ export const useGameStore = defineStore('game', () => {
         letterPool: skipHydrate(letterPool),
         mistakes: skipHydrate(mistakes),
         selectedAlphabet,
+        selectedGroups,
+        groupLetters,
         selectedLetters,
         showModal: skipHydrate(showModal),
+        setGroups,
         startGame,
         resetGame,
         reviewMistakes,
