@@ -1,8 +1,12 @@
 <script setup lang="ts">
 const gameStore = useGameStore();
-const { gameScore, showModal } = storeToRefs(gameStore);
+const { gamePrecision, gameScore, gameTime, mistakes, selectedAlphabet, showModal } = storeToRefs(gameStore);
 
-const action = ref<'reset' | 'replay'>();
+const action = ref<'reset' | 'replay' | 'review'>();
+
+const mistakenLetters = computed(() => {
+    return selectedAlphabet.value.filter((letter) => mistakes.value.includes(letter.ideogram));
+});
 
 function handleClose() {
     const closeAction = action.value;
@@ -10,7 +14,12 @@ function handleClose() {
     action.value = undefined;
 
     if (closeAction === 'replay') {
-        gameStore.replayGame();
+        gameStore.startGame();
+        return;
+    }
+
+    if (closeAction === 'review') {
+        gameStore.reviewMistakes();
         return;
     }
 
@@ -19,6 +28,11 @@ function handleClose() {
 
 function handleReplay() {
     action.value = 'replay';
+    showModal.value = false;
+}
+
+function handleReview() {
+    action.value = 'review';
     showModal.value = false;
 }
 
@@ -34,7 +48,7 @@ function handleReset() {
         title="Congratulations!"
         :ui="{
             content: 'max-w-xl',
-            footer: 'justify-end',
+            footer: 'flex-wrap justify-end',
         }"
         @after:leave="handleClose"
     >
@@ -57,7 +71,7 @@ function handleReset() {
                             Time
                         </div>
                         <div class="text-2xl font-bold">
-                            {{ gameScore.time }}
+                            {{ gameTime }}
                         </div>
                         <UIcon name="i-lucide-timer" class="absolute top-1 right-1 size-4 text-secondary" />
                     </div>
@@ -68,14 +82,35 @@ function handleReset() {
                             Precision
                         </div>
                         <div class="text-2xl font-bold">
-                            {{ gameScore.precision }}%
+                            {{ gamePrecision }}%
                         </div>
                         <UIcon name="i-lucide-target" class="absolute top-1 right-1 size-4 text-primary" />
                     </div>
                 </UCard>
             </div>
+            <div v-if="mistakenLetters.length > 0" class="mt-4 sm:mt-6">
+                <div class="mb-2 font-semibold text-muted uppercase">
+                    Letters to review
+                </div>
+                <ul class="flex flex-wrap gap-2">
+                    <li v-for="letter in mistakenLetters" :key="letter.ideogram">
+                        <UBadge color="neutral" variant="subtle" size="lg">
+                            <span lang="ja" class="text-lg">{{ letter.ideogram }}</span>
+                            {{ letter.label || letter.translation }}
+                        </UBadge>
+                    </li>
+                </ul>
+            </div>
         </template>
         <template #footer>
+            <UButton
+                v-if="mistakenLetters.length > 0"
+                variant="outline"
+                color="neutral"
+                label="Review mistakes"
+                icon="i-lucide-graduation-cap"
+                @click="handleReview"
+            />
             <UButton
                 variant="outline"
                 color="neutral"

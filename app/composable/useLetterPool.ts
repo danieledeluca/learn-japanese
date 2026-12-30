@@ -14,6 +14,15 @@ function shuffle<T>(array: T[]) {
     return shuffledArray;
 }
 
+/** Picks random letters, where a letter with a higher weight is more likely to be picked. */
+function pickWeighted(letters: Letter[], amount: number, getWeight: (letter: Letter) => number) {
+    return letters
+        .map((letter) => ({ letter, rank: Math.random() ** (1 / getWeight(letter)) }))
+        .sort((a, b) => b.rank - a.rank)
+        .slice(0, amount)
+        .map(({ letter }) => letter);
+}
+
 export function useLetterPool(gameOptions: Ref<GameOptions>) {
     const letterPool = useLocalStorage<LetterPool>('letter-pool', {
         ideograms: [],
@@ -27,8 +36,17 @@ export function useLetterPool(gameOptions: Ref<GameOptions>) {
             : [];
     });
 
-    function generateLetterPool() {
-        const letters = shuffle(selectedAlphabet.value).slice(0, gameOptions.value.amount);
+    function generateLetterPool(
+        amount: number,
+        getWeight: (letter: Letter) => number,
+        requiredIdeograms: string[] = [],
+    ) {
+        const required = selectedAlphabet.value.filter((letter) => requiredIdeograms.includes(letter.ideogram));
+        const others = selectedAlphabet.value.filter((letter) => !requiredIdeograms.includes(letter.ideogram));
+        const letters = [
+            ...required,
+            ...pickWeighted(others, Math.max(0, amount - required.length), getWeight),
+        ];
 
         letterPool.value.ideograms = shuffle(letters.map((letter) => letter.ideogram));
         letterPool.value.translations = shuffle(letters.map((letter) => letter.translation));

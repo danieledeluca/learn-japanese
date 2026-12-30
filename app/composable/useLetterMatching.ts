@@ -6,7 +6,11 @@ function getLetterKey(type: LetterType, value: string) {
     return `${type}:${value}`;
 }
 
-export function useLetterMatching(gameScore: Ref<GameScore>, selectedAlphabet: Ref<Letter[]>) {
+export function useLetterMatching(
+    gameScore: Ref<GameScore>,
+    selectedAlphabet: Ref<Letter[]>,
+    onMatch: (ideogram: string, translation: string, isMatch: boolean) => void,
+) {
     const { trackTimeout, clearPendingTimeouts } = useGameTimer();
 
     const selectedLetters = reactive<SelectedLetters>({
@@ -32,6 +36,8 @@ export function useLetterMatching(gameScore: Ref<GameScore>, selectedAlphabet: R
         } else {
             gameScore.value.errors++;
         }
+
+        onMatch(ideogram, translation, isMatch);
 
         const ideogramKey = getLetterKey('ideogram', ideogram);
         const translationKey = getLetterKey('translation', translation);

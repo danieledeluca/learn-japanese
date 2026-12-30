@@ -152,19 +152,16 @@ describe('game store', () => {
 
         expect(store.gameStatus).toBe('finished');
         expect(store.showModal).toBe(true);
-        expect(store.gameScore).toMatchObject({
-            time: '00:00:05',
-            precision: '75.00',
-            corrects: 15,
-            errors: 5,
-        });
+        expect(store.gameScore).toMatchObject({ corrects: 15, errors: 5 });
+        expect(store.gameTime).toBe('00:00:05');
+        expect(store.gamePrecision).toBe('75.00');
     });
 
     it('replays with the same options and a clean score', async () => {
         const store = await startGame();
 
         await finishGame(store);
-        store.replayGame();
+        store.startGame();
 
         expect(store.gameStatus).toBe('playing');
         expect(store.letterPool.totals).toBe(15);
@@ -182,12 +179,7 @@ describe('game store', () => {
             const reloaded = await loadStore({
                 gameStatus: 'idle',
                 gameOptions: {},
-                gameScore: {
-                    time: '',
-                    precision: '',
-                    corrects: 0,
-                    errors: 0,
-                },
+                gameScore: { corrects: 0, errors: 0 },
                 letterPool: { ideograms: [], translations: [], totals: 0 },
                 showModal: false,
             });
@@ -215,9 +207,88 @@ describe('game store', () => {
         });
 
         it('shows the results of a finished game', async () => {
-            await finishGame(await startGame());
+            const store = await startGame();
 
-            expect((await loadStore()).showModal).toBe(true);
+            await pickWrong(store);
+            vi.advanceTimersByTime(TRANSITION_DELAY);
+            await finishGame(store);
+
+            const reloaded = await loadStore();
+
+            expect(reloaded.showModal).toBe(true);
+            expect(reloaded.gameTime).toBe('00:00:01');
+            expect(reloaded.gamePrecision).toBe('93.75');
+            expect(reloaded.mistakes).toHaveLength(2);
+        });
+    });
+
+    describe('review', () => {
+        it('keeps both confused letters as mistakes', async () => {
+            const store = await startGame();
+            const { ideogram, translation } = await pickWrong(store);
+
+            expect(store.mistakes).toHaveLength(2);
+            expect(store.mistakes).toContain(ideogram);
+            expect(store.mistakes.map((mistake) => getTranslation(store, mistake))).toContain(translation);
+        });
+
+        it('starts a review with the mistakes and a clean score', async () => {
+            const store = await startGame();
+
+            await pickWrong(store);
+            vi.advanceTimersByTime(TRANSITION_DELAY);
+            await finishGame(store);
+
+            const mistakes = [...store.mistakes];
+
+            store.reviewMistakes();
+
+            expect(store.gameStatus).toBe('playing');
+            expect(store.letterPool.totals).toBe(5);
+            expect(store.letterPool.ideograms).toEqual(expect.arrayContaining(mistakes));
+            expect(store.gameScore).toMatchObject({ corrects: 0, errors: 0 });
+            expect(store.mistakes).toEqual([]);
+        });
+
+        it('reviews every mistake when they exceed the minimum amount', async () => {
+            const store = await startGame();
+            const mistakes = store.letterPool.ideograms.slice(0, 8);
+
+            store.mistakes = [...mistakes];
+            store.reviewMistakes();
+
+            expect([...store.letterPool.ideograms].sort()).toEqual([...mistakes].sort());
+        });
+
+        it('raises the level on a mistake and lowers it in a later clean game', async () => {
+            const getLevels = () => JSON.parse(localStorage.getItem('letter-levels') ?? '{}');
+            const store = await startGame(71);
+            const { ideogram } = await pickWrong(store);
+
+            vi.advanceTimersByTime(TRANSITION_DELAY);
+            await finishGame(store);
+            expect(getLevels()[ideogram]).toBe(1);
+
+            store.startGame();
+            await finishGame(store);
+            expect(getLevels()[ideogram]).toBe(0);
+        });
+
+        it('picks the letters with a higher level more often', async () => {
+            localStorage.setItem('letter-levels', JSON.stringify({ あ: 5 }));
+
+            const store = await startGame();
+            let picks = 0;
+
+            for (let i = 0; i < 300; i++) {
+                store.startGame();
+                picks += store.letterPool.ideograms.includes('あ')
+                    ? 1
+                    : 0;
+            }
+
+            // Without weights あ would be picked about 63 times (15 letters out of 71)
+            expect(picks).toBeGreaterThan(150);
         });
     });
 
