@@ -9,12 +9,7 @@ const { letterPool, gameScore } = storeToRefs(gameStore);
             <UCard variant="subtle" class="pointer-events-auto bg-default/75 backdrop-blur-sm">
                 <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-4 sm:gap-6">
                     <div class="flex items-center gap-2">
-                        <UButton
-                            variant="ghost"
-                            color="error"
-                            icon="i-lucide-x"
-                            tabindex="-1"
-                        />
+                        <UIcon name="i-lucide-x" class="size-5 text-error" />
                         <span class="font-bold">{{ gameScore.errors }}</span>
                     </div>
                     <div class="text-center">
@@ -27,12 +22,7 @@ const { letterPool, gameScore } = storeToRefs(gameStore);
                     </div>
                     <div class="flex items-center justify-end gap-2">
                         <span class="font-bold">{{ gameScore.corrects }}/{{ letterPool.totals }}</span>
-                        <UButton
-                            variant="ghost"
-                            color="primary"
-                            icon="i-lucide-languages"
-                            tabindex="-1"
-                        />
+                        <UIcon name="i-lucide-languages" class="size-5 text-primary" />
                     </div>
                 </div>
             </UCard>

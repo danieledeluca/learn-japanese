@@ -47,7 +47,7 @@ watch(
         toast.add({
             id: 'pwa-refresh',
             title: 'Update available',
-            description: 'A new versione is available: update the ap to use the latest features.',
+            description: 'A new version is available: update the app to use the latest features.',
             icon: 'i-lucide-refresh-cw',
             duration: 0,
             actions: [

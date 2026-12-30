@@ -73,20 +73,6 @@ export const useGameStore = defineStore('game', () => {
             return;
         }
 
-        // const missingOptions = validateGameOptions(gameOptions.value);
-
-        // if (missingOptions.length > 0) {
-        //     missingOptions.forEach((key) => {
-        //         toast.add({
-        //             id: key,
-        //             color: 'error',
-        //             title: `Please select an ${key}`,
-        //         });
-        //     });
-
-        //     return;
-        // }
-
         resetMatching();
         generateLetterPool();
 
@@ -101,8 +87,7 @@ export const useGameStore = defineStore('game', () => {
         gameTimer.value.end = Date.now();
 
         gameScore.value.time = formatDuration(gameTimer.value.end - gameTimer.value.start);
-        // eslint-disable-next-line style/max-len
-        gameScore.value.precision = Math.max(0, (100 * (letterPool.value.totals - gameScore.value.errors) / letterPool.value.totals)).toFixed(2);
+        gameScore.value.precision = calculatePrecision(gameScore.value.corrects, gameScore.value.errors);
 
         showModal.value = true;
     }
