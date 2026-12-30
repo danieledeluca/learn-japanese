@@ -28,6 +28,9 @@ const buttonColor = computed<ButtonProps['color']>(() => {
     return 'neutral';
 });
 
+// Combinations are two characters wide
+const isCombination = computed(() => /[ゃゅょャュョ]/.test(label));
+
 function handleClick() {
     if (status === 'correct' || status === 'error') {
         return;
@@ -47,6 +50,7 @@ function handleClick() {
         :class="{
             'animate-letter-pulse': status === 'correct',
             'animate-shake-x': status === 'error',
+            'px-1 text-xl sm:text-2xl xl:text-3xl': isCombination,
         }"
         block
         @click="handleClick"

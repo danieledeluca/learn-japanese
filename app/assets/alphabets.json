@@ -286,6 +286,138 @@
     {
       "ideogram": "ぽ",
       "translation": "po"
+    },
+    {
+      "ideogram": "きゃ",
+      "translation": "kya"
+    },
+    {
+      "ideogram": "きゅ",
+      "translation": "kyu"
+    },
+    {
+      "ideogram": "きょ",
+      "translation": "kyo"
+    },
+    {
+      "ideogram": "しゃ",
+      "translation": "sha"
+    },
+    {
+      "ideogram": "しゅ",
+      "translation": "shu"
+    },
+    {
+      "ideogram": "しょ",
+      "translation": "sho"
+    },
+    {
+      "ideogram": "ちゃ",
+      "translation": "cha"
+    },
+    {
+      "ideogram": "ちゅ",
+      "translation": "chu"
+    },
+    {
+      "ideogram": "ちょ",
+      "translation": "cho"
+    },
+    {
+      "ideogram": "にゃ",
+      "translation": "nya"
+    },
+    {
+      "ideogram": "にゅ",
+      "translation": "nyu"
+    },
+    {
+      "ideogram": "にょ",
+      "translation": "nyo"
+    },
+    {
+      "ideogram": "ひゃ",
+      "translation": "hya"
+    },
+    {
+      "ideogram": "ひゅ",
+      "translation": "hyu"
+    },
+    {
+      "ideogram": "ひょ",
+      "translation": "hyo"
+    },
+    {
+      "ideogram": "みゃ",
+      "translation": "mya"
+    },
+    {
+      "ideogram": "みゅ",
+      "translation": "myu"
+    },
+    {
+      "ideogram": "みょ",
+      "translation": "myo"
+    },
+    {
+      "ideogram": "りゃ",
+      "translation": "rya"
+    },
+    {
+      "ideogram": "りゅ",
+      "translation": "ryu"
+    },
+    {
+      "ideogram": "りょ",
+      "translation": "ryo"
+    },
+    {
+      "ideogram": "ぎゃ",
+      "translation": "gya"
+    },
+    {
+      "ideogram": "ぎゅ",
+      "translation": "gyu"
+    },
+    {
+      "ideogram": "ぎょ",
+      "translation": "gyo"
+    },
+    {
+      "ideogram": "じゃ",
+      "translation": "ja"
+    },
+    {
+      "ideogram": "じゅ",
+      "translation": "ju"
+    },
+    {
+      "ideogram": "じょ",
+      "translation": "jo"
+    },
+    {
+      "ideogram": "びゃ",
+      "translation": "bya"
+    },
+    {
+      "ideogram": "びゅ",
+      "translation": "byu"
+    },
+    {
+      "ideogram": "びょ",
+      "translation": "byo"
+    },
+    {
+      "ideogram": "ぴゃ",
+      "translation": "pya"
+    },
+    {
+      "ideogram": "ぴゅ",
+      "translation": "pyu"
+    },
+    {
+      "ideogram": "ぴょ",
+      "translation": "pyo"
     }
   ],
   "katakana": [
@@ -575,6 +707,138 @@
     {
       "ideogram": "ポ",
       "translation": "po"
+    },
+    {
+      "ideogram": "キャ",
+      "translation": "kya"
+    },
+    {
+      "ideogram": "キュ",
+      "translation": "kyu"
+    },
+    {
+      "ideogram": "キョ",
+      "translation": "kyo"
+    },
+    {
+      "ideogram": "シャ",
+      "translation": "sha"
+    },
+    {
+      "ideogram": "シュ",
+      "translation": "shu"
+    },
+    {
+      "ideogram": "ショ",
+      "translation": "sho"
+    },
+    {
+      "ideogram": "チャ",
+      "translation": "cha"
+    },
+    {
+      "ideogram": "チュ",
+      "translation": "chu"
+    },
+    {
+      "ideogram": "チョ",
+      "translation": "cho"
+    },
+    {
+      "ideogram": "ニャ",
+      "translation": "nya"
+    },
+    {
+      "ideogram": "ニュ",
+      "translation": "nyu"
+    },
+    {
+      "ideogram": "ニョ",
+      "translation": "nyo"
+    },
+    {
+      "ideogram": "ヒャ",
+      "translation": "hya"
+    },
+    {
+      "ideogram": "ヒュ",
+      "translation": "hyu"
+    },
+    {
+      "ideogram": "ヒョ",
+      "translation": "hyo"
+    },
+    {
+      "ideogram": "ミャ",
+      "translation": "mya"
+    },
+    {
+      "ideogram": "ミュ",
+      "translation": "myu"
+    },
+    {
+      "ideogram": "ミョ",
+      "translation": "myo"
+    },
+    {
+      "ideogram": "リャ",
+      "translation": "rya"
+    },
+    {
+      "ideogram": "リュ",
+      "translation": "ryu"
+    },
+    {
+      "ideogram": "リョ",
+      "translation": "ryo"
+    },
+    {
+      "ideogram": "ギャ",
+      "translation": "gya"
+    },
+    {
+      "ideogram": "ギュ",
+      "translation": "gyu"
+    },
+    {
+      "ideogram": "ギョ",
+      "translation": "gyo"
+    },
+    {
+      "ideogram": "ジャ",
+      "translation": "ja"
+    },
+    {
+      "ideogram": "ジュ",
+      "translation": "ju"
+    },
+    {
+      "ideogram": "ジョ",
+      "translation": "jo"
+    },
+    {
+      "ideogram": "ビャ",
+      "translation": "bya"
+    },
+    {
+      "ideogram": "ビュ",
+      "translation": "byu"
+    },
+    {
+      "ideogram": "ビョ",
+      "translation": "byo"
+    },
+    {
+      "ideogram": "ピャ",
+      "translation": "pya"
+    },
+    {
+      "ideogram": "ピュ",
+      "translation": "pyu"
+    },
+    {
+      "ideogram": "ピョ",
+      "translation": "pyo"
     }
   ]
 }

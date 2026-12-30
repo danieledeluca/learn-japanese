@@ -46,7 +46,7 @@ function getIdeogram(group: LetterGroup) {
                 block
                 @click="toggleGroups(category.groups.map((group) => group.value))"
             />
-            <div class="grid grid-cols-5 gap-2">
+            <div class="grid gap-2 sm:grid-cols-5" :class="category.isCombination ? 'grid-cols-3' : 'grid-cols-5'">
                 <UButton
                     v-for="group in category.groups"
                     :key="group.value"
@@ -54,6 +54,7 @@ function getIdeogram(group: LetterGroup) {
                     :aria-pressed="isSelected([group.value])"
                     :aria-label="`${group.value} row`"
                     color="neutral"
+                    class="px-1 whitespace-nowrap"
                     block
                     @click="toggleGroups([group.value])"
                 >
