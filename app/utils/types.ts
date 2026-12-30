@@ -18,6 +18,17 @@ export type GameTimer = {
 export type GameOptions = {
     alphabet?: AlphabetValue;
     amount?: number;
+    groups?: string[];
+};
+
+export type LetterGroup = {
+    value: string;
+    letters: string[];
+};
+
+export type LetterCategory = {
+    title: string;
+    groups: LetterGroup[];
 };
 
 export type GameScore = {

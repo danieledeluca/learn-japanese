@@ -36,13 +36,19 @@ export function useLetterPool(gameOptions: Ref<GameOptions>) {
             : [];
     });
 
+    // Options saved before groups existed do not have them
+    const selectedGroups = computed(() => gameOptions.value.groups ?? ALL_GROUPS);
+    const groupLetters = computed(() => getGroupLetters(selectedGroups.value));
+
     function generateLetterPool(
         amount: number,
         getWeight: (letter: Letter) => number,
         requiredIdeograms: string[] = [],
     ) {
         const required = selectedAlphabet.value.filter((letter) => requiredIdeograms.includes(letter.ideogram));
-        const others = selectedAlphabet.value.filter((letter) => !requiredIdeograms.includes(letter.ideogram));
+        const others = selectedAlphabet.value.filter((letter) => {
+            return groupLetters.value.includes(letter.translation) && !requiredIdeograms.includes(letter.ideogram);
+        });
         const letters = [
             ...required,
             ...pickWeighted(others, Math.max(0, amount - required.length), getWeight),
@@ -62,6 +68,8 @@ export function useLetterPool(gameOptions: Ref<GameOptions>) {
     return {
         letterPool,
         selectedAlphabet,
+        selectedGroups,
+        groupLetters,
         generateLetterPool,
         resetLetterPool,
     };

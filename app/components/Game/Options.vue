@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const gameStore = useGameStore();
-const { gameOptions } = storeToRefs(gameStore);
+const { gameOptions, groupLetters } = storeToRefs(gameStore);
+
+const amountOptions = computed(() => getAmountOptions(groupLetters.value.length));
 </script>
 
 <template>
@@ -37,22 +39,32 @@ const { gameOptions } = storeToRefs(gameStore);
                     </div>
                 </div>
             </div>
+            <USeparator icon="i-lucide-layout-grid" />
+            <div class="grid gap-4 sm:gap-6">
+                <div class="text-center text-xl text-muted">
+                    Choose the letters you want to practice
+                </div>
+                <GameGroups />
+            </div>
             <USeparator icon="i-lucide-gamepad-2" />
             <div class="grid gap-4 sm:gap-6">
                 <div class="text-center text-xl text-muted">
                     Choose how many ideograms you want to play with
                 </div>
-                <UFieldGroup class="w-full">
+                <UFieldGroup v-if="amountOptions.length > 0" class="w-full">
                     <UButton
-                        v-for="amount in AMOUNT_OPTIONS"
+                        v-for="amount in amountOptions"
                         :key="amount"
                         :variant="gameOptions.amount === amount ? 'solid' : 'subtle'"
                         color="neutral"
-                        :label="amount.toString()"
+                        :label="amount === groupLetters.length ? `All ${amount}` : amount.toString()"
                         block
                         @click="gameOptions.amount = amount"
                     />
                 </UFieldGroup>
+                <div v-else class="text-center text-sm text-muted">
+                    Select at least one group of letters first
+                </div>
             </div>
             <UButton
                 size="xl"

@@ -48,7 +48,7 @@ const features: PageFeatureProps[] = [
     },
     {
         title: 'Pick your round size',
-        description: 'Choose how many characters to practice, from a quick 15 to the full set.',
+        description: 'Choose which characters to practice and how many, from a single row of 5 to the full set.',
         icon: 'i-lucide-list-ordered',
     },
     {

@@ -222,6 +222,83 @@ describe('game store', () => {
         });
     });
 
+    describe('groups', () => {
+        it('split each alphabet without gaps or repetitions', async () => {
+            const store = await loadStore();
+
+            for (const alphabet of ['hiragana', 'katakana'] as const) {
+                store.gameOptions.alphabet = alphabet;
+
+                expect(getGroupLetters(ALL_GROUPS).sort())
+                    .toEqual(store.selectedAlphabet.map((letter) => letter.translation).sort());
+            }
+        });
+
+        it('starts with the letters of the selected groups only', async () => {
+            const store = await loadStore();
+
+            store.gameOptions.alphabet = 'katakana';
+            store.setGroups(['ya', 'pa']);
+            store.gameOptions.amount = 8;
+            store.startGame();
+
+            expect([...store.letterPool.translations].sort()).toEqual([
+                'pa',
+                'pe',
+                'pi',
+                'po',
+                'pu',
+                'ya',
+                'yo',
+                'yu',
+            ]);
+        });
+
+        it('does not start without groups', async () => {
+            const store = await loadStore();
+
+            store.gameOptions.alphabet = 'hiragana';
+            store.gameOptions.amount = 5;
+            store.setGroups([]);
+            store.startGame();
+
+            expect(store.gameStatus).toBe('idle');
+        });
+
+        it('adapts the amount to the available letters', async () => {
+            const store = await loadStore();
+
+            store.gameOptions.amount = 30;
+            store.setGroups(['a', 'ka']);
+            expect(store.gameOptions.amount).toBe(10);
+
+            // All the letters stay selected when a group is added
+            store.setGroups(['a', 'ka', 'sa']);
+            expect(store.gameOptions.amount).toBe(15);
+
+            store.gameOptions.amount = 5;
+            store.setGroups(['a', 'ka']);
+            expect(store.gameOptions.amount).toBe(5);
+        });
+
+        it('keeps the groups after a reset and a page reload', async () => {
+            const store = await loadStore();
+
+            store.setGroups(['a']);
+            store.resetGame();
+            await nextTick();
+
+            expect((await loadStore()).selectedGroups).toEqual(['a']);
+        });
+
+        it('offers amounts up to the total', () => {
+            expect(getAmountOptions(71)).toEqual([5, 15, 30, 50, 71]);
+            expect(getAmountOptions(15)).toEqual([5, 15]);
+            expect(getAmountOptions(3)).toEqual([3]);
+            expect(getAmountOptions(0)).toEqual([]);
+        });
+    });
+
     describe('review', () => {
         it('keeps both confused letters as mistakes', async () => {
             const store = await startGame();
