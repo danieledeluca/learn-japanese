@@ -33,6 +33,12 @@ export default withNuxt(
             },
         },
         {
+            files: ['**/*.{yml,yaml}'],
+            rules: {
+                'yaml/indent': ['error', 2],
+            },
+        },
+        {
             files: ['tsconfig.json'],
             rules: {
                 'jsonc/sort-keys': ['off'],
