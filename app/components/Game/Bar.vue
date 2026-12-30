@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const gameStore = useGameStore();
-const { letterPool, gameScore } = storeToRefs(gameStore);
+const { canSpeak, gameScore, isSoundEnabled, letterPool } = storeToRefs(gameStore);
 </script>
 
 <template>
@@ -12,12 +12,21 @@ const { letterPool, gameScore } = storeToRefs(gameStore);
                         <UIcon name="i-lucide-x" class="size-5 text-error" />
                         <span class="font-bold">{{ gameScore.errors }}</span>
                     </div>
-                    <div class="text-center">
+                    <div class="flex justify-center gap-2">
                         <UButton
                             color="neutral"
                             label="New game"
                             icon="i-lucide-rotate-ccw"
                             @click="gameStore.resetGame"
+                        />
+                        <UButton
+                            v-if="canSpeak"
+                            variant="soft"
+                            color="neutral"
+                            :icon="isSoundEnabled ? 'i-lucide-volume-2' : 'i-lucide-volume-x'"
+                            aria-label="Pronunciation"
+                            :aria-pressed="isSoundEnabled"
+                            @click="gameStore.toggleSound"
                         />
                     </div>
                     <div class="flex items-center justify-end gap-2">

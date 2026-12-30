@@ -4,6 +4,7 @@ import { skipHydrate } from 'pinia';
 import { useLetterMatching } from '~/composable/useLetterMatching';
 import { useLetterPool } from '~/composable/useLetterPool';
 import { useLetterReview } from '~/composable/useLetterReview';
+import { useSpeech } from '~/composable/useSpeech';
 
 export const useGameStore = defineStore('game', () => {
     const toast = useToast();
@@ -37,12 +38,19 @@ export const useGameStore = defineStore('game', () => {
         resetLetterPool,
     } = useLetterPool(gameOptions);
     const { mistakes, getLetterWeight, recordMatch, resetMistakes } = useLetterReview(selectedAlphabet);
+    const { isSoundEnabled, canSpeak, speak, toggleSound } = useSpeech();
     const {
         selectedLetters,
         getLetterStatus,
         toggleLetterSelection,
         resetMatching,
-    } = useLetterMatching(gameScore, selectedAlphabet, recordMatch);
+    } = useLetterMatching(gameScore, selectedAlphabet, (ideogram, translation, isMatch) => {
+        recordMatch(ideogram, translation, isMatch);
+
+        if (isMatch) {
+            speak(ideogram);
+        }
+    });
 
     watch(() => gameScore.value.corrects, (corrects) => {
         if (corrects > 0 && corrects === letterPool.value.totals) {
@@ -159,6 +167,9 @@ export const useGameStore = defineStore('game', () => {
         groupLetters,
         selectedLetters,
         showModal: skipHydrate(showModal),
+        isSoundEnabled: skipHydrate(isSoundEnabled),
+        canSpeak,
+        toggleSound,
         setGroups,
         startGame,
         resetGame,

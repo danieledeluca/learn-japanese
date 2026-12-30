@@ -222,6 +222,33 @@ describe('game store', () => {
         });
     });
 
+    it('pronounces the ideogram on a right match only', async () => {
+        const speak = vi.fn();
+
+        vi.stubGlobal('speechSynthesis', Object.assign(new EventTarget(), {
+            getVoices: () => [
+                { lang: 'ja-JP', localService: true },
+            ],
+            cancel: vi.fn(),
+            speak,
+        }));
+        vi.stubGlobal('SpeechSynthesisUtterance', class {
+            constructor(public text: string) {}
+        });
+
+        const store = await startGame();
+        const { ideogram } = await pickWrong(store);
+
+        expect(speak).not.toHaveBeenCalled();
+
+        vi.advanceTimersByTime(TRANSITION_DELAY);
+        await pick(store, ideogram, getTranslation(store, ideogram));
+
+        expect(speak).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ text: ideogram }));
+
+        vi.unstubAllGlobals();
+    });
+
     describe('groups', () => {
         it('split each alphabet without gaps or repetitions', async () => {
             const store = await loadStore();
